@@ -5,7 +5,7 @@ from comuter_replace_card import replace_card_check
 def game():
     result = [0, 0]
     for i in range(1, 11):
-        print(f"Hand {i} of 10 | Score: You {result[0]} - Computer {result[1]}")
+        print(f"Hand {i} of 10")
         deck, player, computer = config()
         print(f"player: \t{player}")
         print(f"computer: \t{computer}")
@@ -16,6 +16,7 @@ def game():
         print(f"player: \t{player}")
         print(f"computer: \t{computer}")
         print(winner_check(deck_summary(player), deck_summary(computer), player, computer, result))
+        print(f"Score: You {result[0]} - Computer {result[1]}")
         print("\n")
 
 
@@ -41,4 +42,3 @@ def ask_replace_card():
     except:
         print("invalid input, try again")
         return ask_replace_card()
-
