@@ -1,4 +1,4 @@
-from deck import create_deck, draw_card
+from deck import create_deck, draw_card, replace_card
 from checking_results import deck_summary, flash_check, winner_check
 from computer_replace_card import replace_card_check
 from display import display_hand, display_final_hand
@@ -38,9 +38,3 @@ def config():
         draw_card(deck, player)
         draw_card(deck, computer)
     return deck, player, computer
-
-def replace_card(player, indexes, deck):
-    if indexes != []:
-        for i in indexes:
-            player[i] = deck.pop()
-    return player

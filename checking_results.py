@@ -7,11 +7,11 @@ def deck_summary(player):
             card_dict[card[0]] = 1
     card_dict = {k: v for k, v in sorted(card_dict.items(), key=lambda item: item[0], reverse=True)}
     card_dict = {k: v for k, v in sorted(card_dict.items(), key=lambda item: item[1], reverse=True)}
-    # print(card_dict)
     return card_dict
 
 def flash_check(player):
     card_dict = {}
+
     for card in player:
         if card[1] in card_dict:
             card_dict[card[1]] += 1
@@ -81,4 +81,5 @@ def winner_check(player, computer, player_flash, computer_flash, result):
             elif player[list(player)[i]] < computer[list(computer)[i]]:
                 result[1] += 1
                 return "computer won"
+
     print("draw")

@@ -18,4 +18,8 @@ def validate_input(numbers):
         if num > 4:
             return False
         
+    if len(numbers) != len(set(numbers)):
+        return False
+
     return True
+
