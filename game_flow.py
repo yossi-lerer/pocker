@@ -1,13 +1,15 @@
 from deck import create_deck, draw_card
 from checking_results import deck_summary, flash_check, winner_check
-from comuter_replace_card import replace_card_check
+from computer_replace_card import replace_card_check
 from display import display_hand, display_final_hand
+from user_input import ask_replace_card
 
 def game():
     result = [0, 0]
     for i in range(1, 11):
         if 6 in result:
             break
+        print("="*50)
         print(f"Hand {i} of 10 Score: You {result[0]} - Computer {result[1]}\n")
         deck, player, computer = config()
         display_hand("Your hand:",player)
@@ -25,6 +27,8 @@ def game():
         print(f"player win with {result[0]} wins!")
     if result[1] > result[0]:
         print(f"computer win with {result[1]} wins!")
+    else:
+        print("Draw")
 
 def config():
     deck = create_deck()
@@ -40,25 +44,3 @@ def replace_card(player, indexes, deck):
         for i in indexes:
             player[i] = deck.pop()
     return player
-
-def ask_replace_card():
-    try:
-        user_input = [i - 1 for i in list(map(int, (input("Replace up to 3 cards (Enter to keep all) > ").split())))]
-        while not validate_input(user_input):
-            user_input = [i - 1 for i in list(map(int, (input("Invalid choice. Replace up to 3 cards (Enter to keep all) > ").split())))]
-        return user_input
-    except:
-        print("Invalid choice.", end=" ")
-        return ask_replace_card()
-
-def validate_input(numbers):
-    if len(numbers) > 3:
-        return False
-    
-    for num in numbers:
-        if num < 0:
-            return False
-        if num > 4:
-            return False
-        
-    return True
