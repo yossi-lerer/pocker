@@ -81,3 +81,4 @@ def winner_check(player, computer, player_flash, computer_flash, result):
             elif player[list(player)[i]] < computer[list(computer)[i]]:
                 result[1] += 1
                 return "computer won"
+    print("draw")

@@ -8,7 +8,10 @@ def replace_card_check(cards):
     
     dict_cards = deck_summary(cards)
     if len(dict_cards) == 2:
-        return list_replace_card
+        if dict_cards[list(dict_cards)[0]] == 4:
+            for i, card in enumerate(cards):
+                if card[0] == list(dict_cards)[1]:
+                    list_replace_card.append(i)
 
     if len(dict_cards) == 3:
         if dict_cards[list(dict_cards)[0]] == 3:
